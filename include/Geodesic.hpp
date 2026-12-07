@@ -13,6 +13,7 @@ struct BlackHole {
     }
 };
 
+// Next work -> cahnge from boyer-lindquist to kerr-schild coordinates to avoid the 1/sin^2 singularity
 struct Planet {
 
     // current position and radial/polar velocities
