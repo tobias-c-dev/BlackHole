@@ -5,11 +5,12 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")  # Force fast off-screen rendering for worker processes
 import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
 from PIL import Image
 
 # Load data globally so forked worker processes share it in memory
-df = pd.read_csv("trajectory.csv")
-pf = pd.read_csv("params.csv")
+df = pd.read_csv("../results/trajectory.csv")
+pf = pd.read_csv("../results/params.csv")
 M, a = float(pf["bh.M"][0]), float(pf["bh.a"][0])
 r_horizon = M + np.sqrt(max(0.0, M**2 - a**2))
 max_r = max(df["x"].abs().max(), df["y"].abs().max()) * 1.15
@@ -66,16 +67,15 @@ def render_frame(idx):
 
 
 if __name__ == "__main__":
-    # Render every 5th row of CSV for a smooth, fast 200-frame GIF
     frame_indices = list(range(0, len(df), 2))
-    num_cores = mp.cpu_count()
+    num_cores = min(2, mp.cpu_count())
     print(f"Rendering {len(frame_indices)} frames across {num_cores} CPU cores...")
 
     with mp.Pool(processes=num_cores) as pool:
         frames = pool.map(render_frame, frame_indices)
 
     frames[0].save(
-        "orbit.gif",
+        "../results/orbit.gif",
         save_all=True,
         append_images=frames[1:],
         duration=40,  # FPS

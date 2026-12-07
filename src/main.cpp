@@ -17,7 +17,7 @@ int main() {
 
     BlackHole astra;
     
-    Planet ares = Planet::create(astra, 8.0, M_PI/2.0, 0.0, 0.0, 0.0, 0.40825);
+    Planet ares = Planet::create(astra, 8.0, M_PI/2.0, 0.0, 0.0, 0.1, 0.40825);
 
     std::ofstream csv("../trajectory.csv");
     csv << "step,t,r,theta,phi,x,y,z\n";
