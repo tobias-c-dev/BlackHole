@@ -8,8 +8,9 @@ import matplotlib.pyplot as plt
 from PIL import Image
 
 # Load data globally so forked worker processes share it in memory
-df = pd.read_csv("src/trajectory.csv")
-M, a = 1.0, 0.5
+df = pd.read_csv("trajectory.csv")
+pf = pd.read_csv("params.csv")
+M, a = float(pf["bh.M"][0]), float(pf["bh.a"][0])
 r_horizon = M + np.sqrt(max(0.0, M**2 - a**2))
 max_r = max(df["x"].abs().max(), df["y"].abs().max()) * 1.15
 
@@ -66,7 +67,7 @@ def render_frame(idx):
 
 if __name__ == "__main__":
     # Render every 5th row of CSV for a smooth, fast 200-frame GIF
-    frame_indices = list(range(0, len(df), 5))
+    frame_indices = list(range(0, len(df), 2))
     num_cores = mp.cpu_count()
     print(f"Rendering {len(frame_indices)} frames across {num_cores} CPU cores...")
 
@@ -77,7 +78,7 @@ if __name__ == "__main__":
         "orbit.gif",
         save_all=True,
         append_images=frames[1:],
-        duration=33,  # ~30 FPS
+        duration=40,  # FPS
         loop=0
     )
     print("Saved orbit.gif")
