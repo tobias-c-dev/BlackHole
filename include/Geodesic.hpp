@@ -5,8 +5,8 @@
 
 struct BlackHole {
 
-    double M = 1.0; // Natural Units  0-1
-    double a = 0.5; // Rotation variable 0 <= a < M
+    double M = 0.0; // Natural Units  0-1
+    double a = 0.0; // Rotation variable 0 <= a < M
 
     double horizonRadius() const {
         return M + std::sqrt(std::max(0.0, M*M - a*a));
