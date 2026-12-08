@@ -11,10 +11,10 @@ from matplotlib.animation import FuncAnimation
 saveFig = False
 
 zoom = 1.2       # Increase to zoom out, decrease to zoom in
-bhScale = 2.5    # Minimum viewing scale relative to black hole
+bhScale = 3.0    # Minimum viewing scale relative to black hole
 
-step = 5       # Plot every nth trajectory point
-interval = 40    # Animation interval in milliseconds
+step = 50      # Plot every nth trajectory point
+interval = 25   # Animation interval in milliseconds
 
 
 

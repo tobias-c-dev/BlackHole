@@ -11,10 +11,19 @@ struct BlackHole {
     double horizonRadius() const {
         return M + std::sqrt(std::max(0.0, M*M - a*a));
     }
+
+    int orbits[];
+
+    int getNumberOrbits() {
+        return sizeof(orbits)/sizeof(orbits[0]);
+    }
 };
 
-// Next work -> cahnge from boyer-lindquist to kerr-schild coordinates to avoid the 1/sin^2 singularity
+// Next work -> change from boyer-lindquist to kerr-schild coordinates to avoid the 1/sin^2 singularity
 struct Planet {
+
+    // planet id
+    int id = 0;
 
     // current position and radial/polar velocities
     double t = 0.0, r = 0.0, theta = 0.0, phi = 0.0;
@@ -27,6 +36,10 @@ struct Planet {
                         double vr, double vtheta, double vphi) {
     
         Planet obj;
+        
+        count = bh.getNumberOrbits();
+        obj.id = count
+
         obj.r = r0;
         obj.theta = theta0;
         obj.phi = phi0;
